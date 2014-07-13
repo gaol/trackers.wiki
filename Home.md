@@ -74,3 +74,10 @@ Trackers Project REST API description:
    * Update note of the data entity with identifier: {id}. {type} can be: `ProductVersion` or `Artifact` only.
    * Needs post data: `note=XXX`
    * Like: `POST /trackers/api/n/Artifact-1`, then with post data: `note=my note`
+
+* PUT "/trackers/api/ai/{productName}:{version}?url={url}"
+   * Import artifacts list to {productName}-{version}, {url} here is the URL where a text file with artifacts list in it. For the format of the artifacts list, see: Artifacts_List_Format
+   * Like: `PUT /trackers/api/ai/EAP:6.2.4?url=http://localhost/artis.txt`
+
+* PUT "/trackers/api/aiu/{productName}:{version}"
+   * Import artifacts list to {productName}-{version}, by uploading a artifacts list file. For the format of the artifacts list, see: Artifacts_List_Format
