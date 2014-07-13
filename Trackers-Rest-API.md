@@ -63,12 +63,12 @@ Trackers Project REST API description:
 * POST "/trackers/api/ab/{groupId}:{artifactId}:{version}"
    * Update build information about the artifact(s), groupId and version must be provided, if artifactId is null, then all artifacts with same groupId and version will be updated.
    * Needs post data: `buildInfo=build information`
-   * Like: `POST /trackers/api/ab/org.jboss.ironjacamar::1.1.3.Final`, then with post data: `buildInfo=my build information`
-   * In Linux curl tool, can be: `curl -X POST -d "buildInfo=my build information" http://localhost:8080/trackers/api/ab/org.jboss.ironjacamar::1.1.3.Final`
+   * Like: `POST /trackers/api/ab/org.jboss.ironjacamar:1.1.3.Final`, then with post data: `buildInfo=my build information`
+   * In Linux curl tool, can be: `curl -X POST -d "buildInfo=my build information" http://localhost:8080/trackers/api/ab/org.jboss.ironjacamar:1.1.3.Final`
 
 * POST "/trackers/api/ac/{groupId}:{artifactId}:{version}/{componentName}:{componentVersion}"
    * Update component of the artifact(s) to the specified one.
-   * Like: `POST /trackers/api/ac/org.jboss.ironjacamar::1.1.3.Final/ironjacamar:1.1.3.Final`
+   * Like: `POST /trackers/api/ac/org.jboss.ironjacamar:1.1.3.Final/ironjacamar:1.1.3.Final`
 
 * POST "/trackers/api/n/{type}-{id}"
    * Update note of the data entity with identifier: {id}. {type} can be: `ProductVersion` or `Artifact` only.
