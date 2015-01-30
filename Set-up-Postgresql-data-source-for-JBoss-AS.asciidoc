@@ -1,21 +1,18 @@
-Step by Step:
+== Step by Step:
 
-* `wget http://repo1.maven.org/maven2/org/postgresql/postgresql/9.3-1101-jdbc4/postgresql-9.3-1101-jdbc4.jar`
+. `wget http://repo1.maven.org/maven2/org/postgresql/postgresql/9.3-1101-jdbc4/postgresql-9.3-1101-jdbc4.jar`
 
-* Create the directory structure like:
-
-<pre>
+. Create the directory structure like:
++
+[source,shell]
 lgao@lgao /softwares/eap6/fortest $ tree modules/system/layers/base/org/postgresql/main/
 modules/system/layers/base/org/postgresql/main/
 |-- module.xml
 `-- postgresql-9.3-1101-jdbc4.jar
 
-0 directories, 2 files
-</pre>
-
-   * Move the downloaded postgresql jdbc driver to that directory.
-   * Content of the `module.xml`:
-
+. Move the downloaded postgresql jdbc driver to that directory.
+. Content of the `module.xml`:
+[source,xml]
     <?xml version="1.0" encoding="UTF-8"?>
     <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
     <resources>
@@ -27,11 +24,8 @@ modules/system/layers/base/org/postgresql/main/
     </dependencies>
     </module>
 
-
-
-* Edit `standalone/configuration/standalone.xml`, make sure the datasource subsystem like:
-
-
+. Edit `standalone/configuration/standalone.xml`, make sure the datasource subsystem like:
+[source,xml]
        <subsystem xmlns="urn:jboss:domain:datasources:1.1">
             <datasources>
                 <datasource jndi-name="java:jboss/datasources/ExampleDS" pool-name="ExampleDS" enabled="true" use-java-context="true">
@@ -60,7 +54,6 @@ modules/system/layers/base/org/postgresql/main/
                 </drivers>
             </datasources>
         </subsystem>
-
 
 > Change the username and password to your own
 
